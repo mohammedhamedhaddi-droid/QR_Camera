@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع الكاميرا</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+  background: #f2f2f2;
+}
+video {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+}
+button {
+  padding: 12px 25px;
+  margin: 15px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h2>مشروع الكاميرا</h2>
+<p>وافق على تشغيل الكاميرا الأمامية لالتقاط صورة تجريبية.</p>
+
+<video id="camera" autoplay playsinline></video>
+<br>
+<button id="start">تشغيل الكاميرا والتقاط الصورة</button>
+<p id="status">بانتظار موافقتك</p>
+<canvas id="photo" hidden></canvas>
+
+<script>
+const video = document.getElementById("camera");
+const canvas = document.getElementById("photo");
+const status = document.getElementById("status");
+
+document.getElementById("start").onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    status.textContent = "الكاميرا تعمل، جارٍ التقاط الصورة...";
+
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+
+    stream.getTracks().forEach(track => track.stop());
+
+    const link = document.createElement("a");
+    link.download = "camera_photo.png";
+    link.href = canvas.toDataURL("image/png");
+    link.textContent = "حفظ الصورة";
+    document.body.appendChild(link);
+
+    status.textContent = "تم التقاط الصورة بنجاح";
+  } catch (error) {
+    status.textContent = "تعذر تشغيل الكاميرا: " + error.message;
+  }
+};
+</script>
+
+</body>
+</html>
