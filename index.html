@@ -38,22 +38,22 @@ button {
 <video id="camera" autoplay playsinline></video>
 <br>
 
-<button id="start">تشغيل الكاميرا</button>
-<button id="capture" disabled>التقاط الصورة</button>
+<button id="start"> </button>
+<button id="capture" disabled></button>
 
 <div id="sendArea">
-  <h3>معاينة الصورة</h3>
-  <img id="preview" alt="معاينة الصورة">
+  <h3> </h3>
+  <img id="preview" alt="">
   <p>
     <label>
       <input type="checkbox" id="consent">
     
     </label>
   </p>
-  <button id="send" disabled>إرسال الصورة</button>
+  <button id="send" disabled> </button>
 </div>
 
-<p id="status">بانتظار موافقتك</p>
+<p id="status"> </p>
 <canvas id="photo" hidden></canvas>
 
 <script>
@@ -131,12 +131,12 @@ consent.onchange = () => {
 
 sendButton.onclick = async () => {
   if (!photoBlob || !consent.checked) {
-    status.textContent = " يمكن الإرسال.";
+    status.textContent = ".";
     return;
   }
 
   sendButton.disabled = true;
-  status.textContent = "جارٍ رفع الصورة...";
+  status.textContent = "...";
 
   try {
     const path = crypto.randomUUID() + ".png";
@@ -151,7 +151,7 @@ sendButton.onclick = async () => {
 
     if (uploadError) throw uploadError;
 
-    status.textContent = "تم الرفع. جارٍ إنشاء الرابط...";
+    status.textContent = "...";
 
     const { data, error: functionError } =
       await supabaseClient.functions.invoke("bright-handler", {
@@ -163,7 +163,7 @@ sendButton.onclick = async () => {
       throw new Error("لم يتم إنشاء رابط الصورة");
     }
 
-    status.textContent = "جارٍ إرسال البريد...";
+    status.textContent = "...";
 
     const emailResponse = await fetch(
       "https://api.emailjs.com/api/v1.0/email/send",
@@ -191,7 +191,7 @@ sendButton.onclick = async () => {
       throw new Error("فشل إرسال البريد: " + await emailResponse.text());
     }
 
-    status.textContent = "تم إرسال رابط الصورة بنجاح إلى بريد المشروع.";
+    status.textContent = ".";
     sendArea.style.display = "none";
 
   } catch (error) {
