@@ -51,8 +51,7 @@ document.getElementById("start").onclick = async () => {
     await video.play();
 
     status.textContent = "الكاميرا تعمل، جارٍ التقاط الصورة...";
-
-    await new Promise(resolve => setTimeout(resolve, 1500));
+await new Promise(resolve => setTimeout(resolve, 500));
 
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
