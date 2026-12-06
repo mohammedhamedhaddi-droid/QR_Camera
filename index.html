@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مشروع الكاميرا</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 body {
   font-family: Arial;
@@ -12,37 +15,77 @@ body {
   padding: 20px;
   background: #f2f2f2;
 }
-video {
+video, #preview {
   width: 100%;
   max-width: 400px;
   border-radius: 12px;
 }
 button {
   padding: 12px 25px;
-  margin: 15px;
-  font-size: 18px;
+  margin: 12px;
+  font-size: 17px;
+  cursor: pointer;
 }
+#sendArea { display: none; }
 </style>
 </head>
+
 <body>
 
 <h2>مشروع الكاميرا</h2>
-<p>وافق على تشغيل الكاميرا الأمامية لالتقاط صورة تجريبية.</p>
+<p></p>.</p>
 
 <video id="camera" autoplay playsinline></video>
 <br>
-<button id="start">تشغيل الكاميرا والتقاط الصورة</button>
+
+<button id="start">تشغيل الكاميرا</button>
+<button id="capture" disabled>التقاط الصورة</button>
+
+<div id="sendArea">
+  <h3>معاينة الصورة</h3>
+  <img id="preview" alt="معاينة الصورة">
+  <p>
+    <label>
+      <input type="checkbox" id="consent">
+    
+    </label>
+  </p>
+  <button id="send" disabled>إرسال الصورة</button>
+</div>
+
 <p id="status">بانتظار موافقتك</p>
 <canvas id="photo" hidden></canvas>
 
 <script>
+const SUPABASE_URL = "https://jivgtaocgkrjginghudh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_bdY-OKiq4N1HzqlqigNniQ_F4vk_kia";
+
+const SERVICE_ID = "service_nk4f3mn";
+const TEMPLATE_ID = "template_9axhsif";
+const EMAILJS_PUBLIC_KEY = "Zdf1McWXMb6XzlXw";
+
+const BUCKET = "Camera-photos";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const video = document.getElementById("camera");
 const canvas = document.getElementById("photo");
+const preview = document.getElementById("preview");
 const status = document.getElementById("status");
+const captureButton = document.getElementById("capture");
+const sendButton = document.getElementById("send");
+const consent = document.getElementById("consent");
+const sendArea = document.getElementById("sendArea");
+
+let photoBlob = null;
+let stream = null;
 
 document.getElementById("start").onclick = async () => {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
+    stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "user" },
       audio: false
     });
@@ -50,24 +93,111 @@ document.getElementById("start").onclick = async () => {
     video.srcObject = stream;
     await video.play();
 
-    status.textContent = "الكاميرا تعمل، جارٍ التقاط الصورة...";
-await new Promise(resolve => setTimeout(resolve, 500));
-
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    canvas.getContext("2d").drawImage(video, 0, 0);
-
-    stream.getTracks().forEach(track => track.stop());
-
-    const link = document.createElement("a");
-    link.download = "camera_photo.png";
-    link.href = canvas.toDataURL("image/png");
-    link.textContent = "حفظ الصورة";
-    document.body.appendChild(link);
-
-    status.textContent = "تم التقاط الصورة بنجاح";
+    captureButton.disabled = false;
+    status.textContent =  "الكاميرا تعمل. التقاط الصورة.";
   } catch (error) {
     status.textContent = "تعذر تشغيل الكاميرا: " + error.message;
+  }
+};
+
+captureButton.onclick = async () => {
+  if (!stream || !video.videoWidth) {
+    status.textContent = "الكاميرا غير جاهزة.";
+    return;
+  }
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  canvas.getContext("2d").drawImage(
+    video, 0, 0, canvas.width, canvas.height
+  );
+
+  photoBlob = await new Promise(resolve =>
+    canvas.toBlob(resolve, "image/png")
+  );
+
+  stream.getTracks().forEach(track => track.stop());
+  stream = null;
+
+  preview.src = URL.createObjectURL(photoBlob);
+  sendArea.style.display = "block";
+  status.textContent = "تم التقاط الصورة. .";
+};
+
+consent.onchange = () => {
+  sendButton.disabled = !consent.checked;
+};
+
+sendButton.onclick = async () => {
+  if (!photoBlob || !consent.checked) {
+    status.textContent = " يمكن الإرسال.";
+    return;
+  }
+
+  sendButton.disabled = true;
+  status.textContent = "جارٍ رفع الصورة...";
+
+  try {
+    const path = crypto.randomUUID() + ".png";
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from(BUCKET)
+      .upload(path, photoBlob, {
+        contentType: "image/png",
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    status.textContent = "تم الرفع. جارٍ إنشاء الرابط...";
+
+    const { data, error: functionError } =
+      await supabaseClient.functions.invoke("bright-handler", {
+        body: { path }
+      });
+
+    if (functionError) throw functionError;
+    if (!data || !data.imageUrl) {
+      throw new Error("لم يتم إنشاء رابط الصورة");
+    }
+
+    status.textContent = "جارٍ إرسال البريد...";
+
+    const emailResponse = await fetch(
+      "https://api.emailjs.com/api/v1.0/email/send",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          service_id: SERVICE_ID,
+          template_id: TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            name: "زائر مشروع الكاميرا",
+            time: new Date().toLocaleString("ar-IQ"),
+            message:
+               "تم استلام صورة.\nرابط الصورة المؤقت:\n" +
+              data.imageUrl
+          }
+        })
+      }
+    );
+
+    if (!emailResponse.ok) {
+      throw new Error("فشل إرسال البريد: " + await emailResponse.text());
+    }
+
+    status.textContent = "تم إرسال رابط الصورة بنجاح إلى بريد المشروع.";
+    sendArea.style.display = "none";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "حدث خطأ: " + error.message;
+    sendButton.disabled = !consent.checked;
   }
 };
 </script>
