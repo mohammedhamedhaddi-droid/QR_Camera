@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> </title>
+<title>مشروع الكاميرا</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -32,8 +32,8 @@ button {
 
 <body>
 
-<h2> </h2>
-<p> .</p>
+<h2>مشروع الكاميرا</h2>
+<p>هذا المشروع يلتقط صورة تجريبية بعد موافقتك، ولا يرسلها إلا بموافقتك الصريحة.</p>
 
 <video id="camera" autoplay playsinline></video>
 <br>
@@ -42,18 +42,18 @@ button {
 <button id="capture" disabled>التقاط الصورة</button>
 
 <div id="sendArea">
-  <h3> </h3>
+  <h3>معاينة الصورة</h3>
   <img id="preview" alt="معاينة الصورة">
   <p>
     <label>
       <input type="checkbox" id="consent">
-      .
+      أوافق على رفع الصورة وإرسال رابطها إلى بريد المشروع.
     </label>
   </p>
   <button id="send" disabled>إرسال الصورة</button>
 </div>
 
-<p id="status"></p>
+<p id="status">بانتظار موافقتك</p>
 <canvas id="photo" hidden></canvas>
 
 <script>
