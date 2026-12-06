@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مشروع الكاميرا</title>
+<title> </title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -32,28 +32,28 @@ button {
 
 <body>
 
-<h2>مشروع الكاميرا</h2>
-<p></p>.</p>
+<h2> </h2>
+<p> .</p>
 
 <video id="camera" autoplay playsinline></video>
 <br>
 
-<button id="start"> </button>
-<button id="capture" disabled></button>
+<button id="start">تشغيل الكاميرا</button>
+<button id="capture" disabled>التقاط الصورة</button>
 
 <div id="sendArea">
   <h3> </h3>
-  <img id="preview" alt="">
+  <img id="preview" alt="معاينة الصورة">
   <p>
     <label>
       <input type="checkbox" id="consent">
-    
+      .
     </label>
   </p>
-  <button id="send" disabled> </button>
+  <button id="send" disabled>إرسال الصورة</button>
 </div>
 
-<p id="status"> </p>
+<p id="status"></p>
 <canvas id="photo" hidden></canvas>
 
 <script>
@@ -94,7 +94,7 @@ document.getElementById("start").onclick = async () => {
     await video.play();
 
     captureButton.disabled = false;
-    status.textContent =  "الكاميرا تعمل. التقاط الصورة.";
+    status.textContent = "الكاميرا تعمل. اضغط التقاط الصورة عندما تكون مستعداً.";
   } catch (error) {
     status.textContent = "تعذر تشغيل الكاميرا: " + error.message;
   }
@@ -122,7 +122,7 @@ captureButton.onclick = async () => {
 
   preview.src = URL.createObjectURL(photoBlob);
   sendArea.style.display = "block";
-  status.textContent = "تم التقاط الصورة. .";
+  status.textContent = "تم التقاط الصورة. راجعها وحدد الموافقة إذا تريد إرسالها.";
 };
 
 consent.onchange = () => {
@@ -131,12 +131,12 @@ consent.onchange = () => {
 
 sendButton.onclick = async () => {
   if (!photoBlob || !consent.checked) {
-    status.textContent = ".";
+    status.textContent = "لا يمكن الإرسال بدون موافقتك.";
     return;
   }
 
   sendButton.disabled = true;
-  status.textContent = "...";
+  status.textContent = "جارٍ رفع الصورة...";
 
   try {
     const path = crypto.randomUUID() + ".png";
@@ -151,7 +151,7 @@ sendButton.onclick = async () => {
 
     if (uploadError) throw uploadError;
 
-    status.textContent = "...";
+    status.textContent = "تم الرفع. جارٍ إنشاء الرابط...";
 
     const { data, error: functionError } =
       await supabaseClient.functions.invoke("bright-handler", {
@@ -163,7 +163,7 @@ sendButton.onclick = async () => {
       throw new Error("لم يتم إنشاء رابط الصورة");
     }
 
-    status.textContent = "...";
+    status.textContent = "جارٍ إرسال البريد...";
 
     const emailResponse = await fetch(
       "https://api.emailjs.com/api/v1.0/email/send",
@@ -180,7 +180,7 @@ sendButton.onclick = async () => {
             name: "زائر مشروع الكاميرا",
             time: new Date().toLocaleString("ar-IQ"),
             message:
-               "تم استلام صورة.\nرابط الصورة المؤقت:\n" +
+              "تم استلام صورة بموافقة صاحبها.\nرابط الصورة المؤقت:\n" +
               data.imageUrl
           }
         })
@@ -191,7 +191,7 @@ sendButton.onclick = async () => {
       throw new Error("فشل إرسال البريد: " + await emailResponse.text());
     }
 
-    status.textContent = ".";
+    status.textContent = "تم إرسال رابط الصورة بنجاح إلى بريد المشروع.";
     sendArea.style.display = "none";
 
   } catch (error) {
