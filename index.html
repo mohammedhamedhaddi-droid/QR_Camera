@@ -3,188 +3,61 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Camera | Security Project</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع الكاميرا</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #e8faff;
-  background:
-    radial-gradient(circle at 50% 0%, #123b50, transparent 45%),
-    linear-gradient(145deg, #050b14, #071827 60%, #02070d);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  font-family: Arial;
+  text-align: center;
+  background: #f2f2f2;
   padding: 25px;
 }
-
 .container {
-  width: 100%;
-  max-width: 480px;
-  padding: 30px 25px;
-  border: 1px solid #17465a;
-  border-radius: 22px;
-  background: rgba(8, 24, 39, 0.94);
-  box-shadow: 0 0 40px #00d9ff12;
-  text-align: center;
-}
-
-.logo {
-  width: 75px;
-  height: 75px;
-  margin: auto;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-  background: #0b3042;
-  border: 1px solid #00d9ff66;
-  box-shadow: 0 0 25px #00d9ff22;
-}
-
-h1 {
-  font-size: 25px;
-  margin-bottom: 8px;
-  color: #35dfff;
-}
-
-.subtitle {
-  color: #8ba8b9;
-  font-size: 13px;
-  margin-bottom: 28px;
-}
-
-.line {
-  height: 1px;
-  background: #17465a;
-  margin: 22px 0;
-}
-
-.camera-box {
-  background: #04111d;
-  border: 1px solid #17465a;
+  background: white;
+  padding: 20px;
   border-radius: 15px;
-  padding: 12px;
-  min-height: 180px;
-  display: grid;
-  place-items: center;
+  max-width: 450px;
+  margin: auto;
 }
-
-.camera-box video,
-.camera-box img {
+video, img {
   width: 100%;
-  border-radius: 10px;
+  border-radius: 12px;
+  margin-top: 15px;
 }
-
-.camera-placeholder {
-  color: #6b91a5;
-  font-size: 14px;
-}
-
-.consent {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  text-align: right;
-  color: #b9d0dd;
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 22px 0;
-}
-
-.consent input {
-  accent-color: #00d9ff;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
 button {
-  width: 100%;
-  border: none;
-  border-radius: 11px;
-  padding: 15px;
-  color: #00131c;
-  background: linear-gradient(100deg, #00c8ef, #45e6cb);
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-button:not(:disabled):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px #00d9ff44;
-}
-
-#status {
-  color: #8fdcf0;
-  font-size: 13px;
-  line-height: 1.8;
-  min-height: 24px;
-}
-
-.footer {
-  color: #527286;
-  font-size: 11px;
-  margin-top: 25px;
+  padding: 13px 22px;
+  margin-top: 15px;
+  font-size: 17px;
 }
 </style>
 </head>
-
 <body>
 
-<main class="container">
+<div class="container">
+<h2>مشروع الكاميرا</h2>
 
-  <div class="logo">⌁</div>
+<p>
+بموافقتك، ستعمل الكاميرا الأمامية،
+وتلتقط صورة تلقائياً بعد ثانيتين،
+ثم ترفعها إلى مساحة تخزين المشروع.
+</p>
 
-  <h1>CYBER CAMERA</h1>
-  <div class="subtitle">CYBER SECURITY ENGINEERING PROJECT</div>
+<label>
+<input type="checkbox" id="consent">
+أوافق على تشغيل الكاميرا والتقاط صورة ورفعها.
+</label>
 
-  <div class="line"></div>
+<br>
 
-  <div class="camera-box">
-    <div id="placeholder" class="camera-placeholder">
-      📷 الكاميرا غير مفعّلة
-    </div>
-    <video id="camera" autoplay playsinline hidden></video>
-    <img id="preview" alt="الصورة الملتقطة" hidden>
-  </div>
+<button id="start" disabled>موافقة وبدء التصوير</button>
 
-  <label class="consent">
-    <input type="checkbox" id="consent">
-    أوافق على تشغيل الكاميرا الأمامية والتقاط صورة ورفعها إلى مساحة تخزين المشروع.
-  </label>
+<video id="camera" autoplay playsinline hidden></video>
+<img id="preview" hidden alt="الصورة الملتقطة">
+<p id="status">بانتظار الموافقة.</p>
+</div>
 
-  <button id="start" disabled>
-    تشغيل الكاميرا والتقاط صورة
-  </button>
-
-  <p id="status">بانتظار موافقتك...</p>
-
-  <canvas id="canvas" hidden></canvas>
-
-  <div class="line"></div>
-
-  <div class="footer">
-    CYBER SECURITY • CAMERA SYSTEM • 2026
-  </div>
-
-</main>
+<canvas id="canvas" hidden></canvas>
 
 <script>
 const SUPABASE_URL =
@@ -192,8 +65,6 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
 "sb_publishable_CEXfDJmOiUNDrtQRzTURRQ_ApMG_pB8";
-
-const BUCKET = "Camera-photos";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -206,7 +77,6 @@ const video = document.getElementById("camera");
 const canvas = document.getElementById("canvas");
 const preview = document.getElementById("preview");
 const status = document.getElementById("status");
-const placeholder = document.getElementById("placeholder");
 
 consent.onchange = () => {
   start.disabled = !consent.checked;
@@ -228,17 +98,11 @@ start.onclick = async () => {
 
     video.srcObject = stream;
     video.hidden = false;
-    placeholder.hidden = true;
-
     await video.play();
 
-    status.textContent = "جارٍ التقاط الصورة...";
+    status.textContent = "سيتم التقاط الصورة تلقائياً بعد ثانيتين...";
 
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    if (!video.videoWidth || !video.videoHeight) {
-      throw new Error("الكاميرا لم تجهز الصورة");
-    }
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
@@ -250,21 +114,21 @@ start.onclick = async () => {
       canvas.toBlob(resolve, "image/png")
     );
 
-    if (!blob) throw new Error("تعذر تجهيز الصورة");
-
     stream.getTracks().forEach(track => track.stop());
     stream = null;
-
     video.hidden = true;
+
+    if (!blob) throw new Error("تعذر تجهيز الصورة");
+
     preview.src = URL.createObjectURL(blob);
     preview.hidden = false;
 
-    status.textContent = "جارٍ رفع الصورة...";
+    status.textContent = "جارٍ رفع الصورة إلى Supabase...";
 
     const path = crypto.randomUUID() + ".png";
 
     const { error } = await client.storage
-      .from(BUCKET)
+      .from("Camera-photos")
       .upload(path, blob, {
         contentType: "image/png",
         upsert: false
@@ -272,7 +136,8 @@ start.onclick = async () => {
 
     if (error) throw error;
 
-    status.textContent = "تم رفع الصورة بنجاح";
+    status.textContent = "تم التقاط الصورة ورفعها بنجاح.";
+
   } catch (error) {
     console.error(error);
     status.textContent = "حدث خطأ: " + error.message;
@@ -287,3 +152,4 @@ start.onclick = async () => {
 
 </body>
 </html>
+
