@@ -234,7 +234,7 @@ start.onclick = async () => {
 
     status.textContent = "جارٍ التقاط الصورة...";
 
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
     if (!video.videoWidth || !video.videoHeight) {
       throw new Error("الكاميرا لم تجهز الصورة");
@@ -272,7 +272,7 @@ start.onclick = async () => {
 
     if (error) throw error;
 
-    status.textContent = "✓ تم رفع الصورة بنجاح";
+    status.textContent = "تم رفع الصورة بنجاح";
   } catch (error) {
     console.error(error);
     status.textContent = "حدث خطأ: " + error.message;
