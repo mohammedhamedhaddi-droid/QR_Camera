@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Camera | Security Project</title>
+<title>CYBER VISION | Security System</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -16,132 +16,187 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #e8faff;
-  background:
-    radial-gradient(circle at 50% 0%, #123b50, transparent 45%),
-    linear-gradient(145deg, #050b14, #071827 60%, #02070d);
+  padding: 25px 15px;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 25px;
+  font-family: Arial, sans-serif;
+  color: #e8faff;
+  background:
+    radial-gradient(ellipse at 50% 15%, #103d5b 0%, transparent 50%),
+    linear-gradient(145deg, #020710, #071827, #020710);
 }
 
 .container {
   width: 100%;
-  max-width: 480px;
-  padding: 30px 25px;
-  border: 1px solid #17465a;
-  border-radius: 22px;
-  background: rgba(8, 24, 39, 0.94);
-  box-shadow: 0 0 40px #00d9ff12;
+  max-width: 470px;
+  padding: 28px 23px;
+  background: rgba(5, 18, 32, .94);
+  border: 1px solid #15516b;
+  border-radius: 25px;
+  box-shadow: 0 0 45px #00cfff12;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: #00d9ff;
+  box-shadow: 0 0 20px #00d9ff;
 }
 
 .logo {
-  width: 75px;
-  height: 75px;
-  margin: auto;
-  border-radius: 20px;
+  width: 82px;
+  height: 82px;
+  margin: 5px auto 18px;
   display: grid;
   place-items: center;
-  font-size: 35px;
-  background: #0b3042;
-  border: 1px solid #00d9ff66;
-  box-shadow: 0 0 25px #00d9ff22;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #0c3850, #071727);
+  border: 1px solid #00cfff88;
+  box-shadow: 0 0 30px #00cfff22;
+  font-size: 39px;
 }
 
 h1 {
-  font-size: 25px;
-  margin-bottom: 8px;
-  color: #35dfff;
+  margin: 0;
+  color: #37ddff;
+  font-size: 27px;
+  letter-spacing: 2px;
 }
 
 .subtitle {
-  color: #8ba8b9;
-  font-size: 13px;
-  margin-bottom: 28px;
+  color: #7597ac;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 9px;
 }
 
-.line {
+.divider {
   height: 1px;
-  background: #17465a;
-  margin: 22px 0;
+  background: linear-gradient(90deg, transparent, #1c6078, transparent);
+  margin: 23px 0;
 }
 
-.camera-box {
-  background: #04111d;
-  border: 1px solid #17465a;
-  border-radius: 15px;
-  padding: 12px;
-  min-height: 180px;
+.description {
+  color: #a5bfce;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.camera-frame {
+  position: relative;
+  min-height: 220px;
+  border-radius: 17px;
+  padding: 8px;
+  background: #020a12;
+  border: 1px solid #176078;
+  overflow: hidden;
+}
+
+.camera-frame video,
+.camera-frame img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+.placeholder {
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: #60889d;
+}
+
+.camera-icon {
+  font-size: 48px;
+}
+
+.countdown {
+  position: absolute;
+  inset: 8px;
   display: grid;
   place-items: center;
+  background: #00101ccc;
+  border-radius: 12px;
+  font-size: 85px;
+  font-weight: bold;
+  color: #42eaff;
+  text-shadow: 0 0 30px #00d9ff;
 }
 
-.camera-box video,
-.camera-box img {
-  width: 100%;
-  border-radius: 10px;
-}
-
-.camera-placeholder {
-  color: #6b91a5;
-  font-size: 14px;
+.hidden {
+  display: none !important;
 }
 
 .consent {
   display: flex;
-  gap: 10px;
   align-items: flex-start;
-  text-align: right;
-  color: #b9d0dd;
-  font-size: 13px;
-  line-height: 1.8;
+  gap: 11px;
   margin: 22px 0;
+  text-align: right;
+  color: #b2c9d7;
+  font-size: 13px;
+  line-height: 1.9;
 }
 
 .consent input {
+  width: 19px;
+  height: 19px;
+  margin-top: 3px;
   accent-color: #00d9ff;
-  width: 18px;
-  height: 18px;
   flex-shrink: 0;
 }
 
 button {
   width: 100%;
-  border: none;
-  border-radius: 11px;
-  padding: 15px;
-  color: #00131c;
-  background: linear-gradient(100deg, #00c8ef, #45e6cb);
+  border: 0;
+  padding: 16px;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #00bce9, #39e7c4);
+  color: #00151e;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.2s;
+  transition: .2s;
 }
 
 button:disabled {
-  opacity: 0.35;
+  opacity: .35;
   cursor: not-allowed;
 }
 
 button:not(:disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 20px #00d9ff44;
+  box-shadow: 0 0 24px #00d9ff44;
 }
 
-#status {
-  color: #8fdcf0;
+.status-box {
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #0a2132;
+  color: #80d9ee;
   font-size: 13px;
   line-height: 1.8;
-  min-height: 24px;
+  min-height: 45px;
 }
 
 .footer {
-  color: #527286;
-  font-size: 11px;
-  margin-top: 25px;
+  margin-top: 22px;
+  color: #496b7e;
+  font-size: 10px;
+  letter-spacing: 1.5px;
 }
 </style>
 </head>
@@ -150,43 +205,61 @@ button:not(:disabled):hover {
 
 <main class="container">
 
-  <div class="logo">⌁</div>
+  <div class="logo">📷</div>
 
-  <h1>CYBER CAMERA</h1>
-  <div class="subtitle">CYBER SECURITY ENGINEERING PROJECT</div>
+  <h1>CYBER VISION</h1>
+  <div class="subtitle">ADVANCED CAMERA SYSTEM</div>
 
-  <div class="line"></div>
+  <div class="divider"></div>
 
-  <div class="camera-box">
-    <div id="placeholder" class="camera-placeholder">
-      📷 الكاميرا غير مفعّلة
+  <p class="description">
+    نظام تصوير تجريبي ضمن مشروع هندسة الأمن السيبراني.
+    يتم تشغيل الكاميرا والتقاط الصورة بعد موافقتك.
+  </p>
+
+  <div class="camera-frame">
+
+    <div id="placeholder" class="placeholder">
+      <div class="camera-icon">◉</div>
+      <span>الكاميرا بانتظار التشغيل</span>
     </div>
-    <video id="camera" autoplay playsinline hidden></video>
-    <img id="preview" alt="الصورة الملتقطة" hidden>
+
+    <video id="camera" autoplay playsinline class="hidden"></video>
+
+    <img id="preview" class="hidden" alt="معاينة الصورة">
+
+    <div id="countdown" class="countdown hidden">3</div>
+
   </div>
 
   <label class="consent">
     <input type="checkbox" id="consent">
-    أوافق على تشغيل الكاميرا الأمامية والتقاط صورة ورفعها إلى مساحة تخزين المشروع.
+    <span>
+      أوافق على تشغيل الكاميرا الأمامية والتقاط صورة بعد
+      3 ثوانٍ ورفعها إلى مساحة تخزين المشروع.
+    </span>
   </label>
 
   <button id="start" disabled>
-    تشغيل الكاميرا والتقاط صورة
+    تشغيل نظام التصوير
   </button>
 
-  <p id="status">بانتظار موافقتك...</p>
+  <div id="status" class="status-box">
+    النظام جاهز، بانتظار موافقتك.
+  </div>
 
-  <canvas id="canvas" hidden></canvas>
+  <canvas id="canvas" class="hidden"></canvas>
 
-  <div class="line"></div>
+  <div class="divider"></div>
 
   <div class="footer">
-    CYBER SECURITY • CAMERA SYSTEM • 2026
+    CYBER SECURITY ENGINEERING • 2026
   </div>
 
 </main>
 
 <script>
+
 const SUPABASE_URL =
 "https://oegsgugdsgfzxlgzjtwm.supabase.co";
 
@@ -203,9 +276,10 @@ const client = window.supabase.createClient(
 const consent = document.getElementById("consent");
 const start = document.getElementById("start");
 const video = document.getElementById("camera");
-const canvas = document.getElementById("canvas");
 const preview = document.getElementById("preview");
+const canvas = document.getElementById("canvas");
 const status = document.getElementById("status");
+const countdown = document.getElementById("countdown");
 const placeholder = document.getElementById("placeholder");
 
 consent.onchange = () => {
@@ -213,13 +287,19 @@ consent.onchange = () => {
 };
 
 start.onclick = async () => {
+
   if (!consent.checked) return;
 
   start.disabled = true;
   let stream;
 
   try {
-    status.textContent = "بانتظار إذن الكاميرا...";
+
+    preview.classList.add("hidden");
+    video.classList.remove("hidden");
+    placeholder.classList.add("hidden");
+
+    status.textContent = "يرجى السماح باستخدام الكاميرا...";
 
     stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: "user" },
@@ -227,39 +307,55 @@ start.onclick = async () => {
     });
 
     video.srcObject = stream;
-    video.hidden = false;
-    placeholder.hidden = true;
-
     await video.play();
 
-    status.textContent = "جارٍ التقاط الصورة...";
+    status.textContent = "استعد... سيبدأ العد التنازلي.";
 
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    countdown.classList.remove("hidden");
+
+    for (let i = 3; i >= 1; i--) {
+      countdown.textContent = i;
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+
+    countdown.classList.add("hidden");
 
     if (!video.videoWidth || !video.videoHeight) {
       throw new Error("الكاميرا لم تجهز الصورة");
     }
 
+    status.textContent = "تم التقاط الصورة، جارٍ تجهيزها...";
+
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
     const context = canvas.getContext("2d");
-    context.drawImage(video, 0, 0);
+
+    context.drawImage(
+      video,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
 
     const blob = await new Promise(resolve =>
       canvas.toBlob(resolve, "image/png")
     );
 
-    if (!blob) throw new Error("تعذر تجهيز الصورة");
+    if (!blob) {
+      throw new Error("تعذر تجهيز الصورة");
+    }
 
     stream.getTracks().forEach(track => track.stop());
     stream = null;
 
-    video.hidden = true;
-    preview.src = URL.createObjectURL(blob);
-    preview.hidden = false;
+    video.classList.add("hidden");
 
-    status.textContent = "جارٍ رفع الصورة...";
+    preview.src = URL.createObjectURL(blob);
+    preview.classList.remove("hidden");
+
+    status.textContent = "جارٍ رفع الصورة إلى التخزين...";
 
     const path = crypto.randomUUID() + ".png";
 
@@ -272,17 +368,28 @@ start.onclick = async () => {
 
     if (error) throw error;
 
-    status.textContent = "✓ تم رفع الصورة بنجاح";
+    status.textContent = "✓ تم التقاط الصورة ورفعها بنجاح.";
+
   } catch (error) {
+
     console.error(error);
+
     status.textContent = "حدث خطأ: " + error.message;
-    start.disabled = false;
+
+    countdown.classList.add("hidden");
+    video.classList.add("hidden");
 
     if (stream) {
       stream.getTracks().forEach(track => track.stop());
     }
+
+    placeholder.classList.remove("hidden");
+    start.disabled = false;
+
   }
+
 };
+
 </script>
 
 </body>
